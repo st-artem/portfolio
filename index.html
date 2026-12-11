@@ -1,4 +1,147 @@
 <!doctype html>
-   <html lang="uk"><head><meta charset="utf-8"><title>portfolio</title></head>
-   <body><h1>Сторожук Артем</h1><p>Full-stack JS developer · React, Express</p>
-   <ul><li>Socrates — socrates.vsau.org</li><li>AgroPath — agropath.vsau.org</li></ul></body></html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Сторожук Артем — портфоліо</title>
+  <meta name="description" content="Full-stack JS developer · React, Node.js, Express">
+  <style>
+    :root {
+      --bg: #fafaf9;
+      --surface: #ffffff;
+      --text: #1c1917;
+      --muted: #57534e;
+      --border: #e7e5e4;
+      --accent: #2563eb;
+      --tag-bg: #f5f5f4;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0c0a09;
+        --surface: #1c1917;
+        --text: #f5f5f4;
+        --muted: #a8a29e;
+        --border: #292524;
+        --accent: #60a5fa;
+        --tag-bg: #292524;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    }
+    main { max-width: 880px; margin: 0 auto; padding: 48px 16px 64px; }
+    header { margin-bottom: 40px; }
+    h1 { font-size: 2rem; margin: 0 0 4px; }
+    .subtitle { color: var(--muted); margin: 0; }
+    h2 { font-size: 1.25rem; margin: 40px 0 16px; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .projects { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(380px, 1fr)); }
+    @media (max-width: 440px) { .projects { grid-template-columns: 1fr; } }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .card h3 { margin: 0; font-size: 1.1rem; }
+    .role { color: var(--muted); font-size: 0.875rem; margin: 0; }
+    .card p.desc { margin: 0; }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; margin: 0; padding: 0; }
+    .tags li { background: var(--tag-bg); border-radius: 6px; padding: 2px 8px; font-size: 0.8rem; }
+    .links { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 0.9rem; margin-top: auto; }
+    .links .legacy { color: var(--muted); }
+
+    .experience { list-style: none; padding: 0; margin: 0; }
+    .experience li { padding: 10px 0; border-bottom: 1px solid var(--border); }
+    .experience li:last-child { border-bottom: none; }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Сторожук Артем</h1>
+    <p class="subtitle">Full-stack JS developer · React, Node.js, Express</p>
+  </header>
+
+  <section>
+    <h2>Проєкти</h2>
+    <div class="projects">
+
+      <article class="card">
+        <h3>Socrates 2.0</h3>
+        <p class="role">Розробник</p>
+        <p class="desc">Переробка застарілої загальноуніверситетської системи (~10&nbsp;000 користувачів). Розділення на 6 модулів та їх паралельна розробка.</p>
+        <ul class="tags"><li>React</li><li>Node.js</li><li>PostgreSQL</li></ul>
+        <div class="links">
+          <a href="https://student.vsau.org" target="_blank" rel="noopener">student.vsau.org</a>
+          <a href="https://teacher.vsau.org" target="_blank" rel="noopener">teacher.vsau.org</a>
+          <a class="legacy" href="https://socrates.vsau.org" target="_blank" rel="noopener">socrates.vsau.org (стара версія)</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <h3>AgroPath</h3>
+        <p class="role">Розробник</p>
+        <p class="desc">Розробка міжнародної платформи для навчання, тестів і сертифікатів.</p>
+        <ul class="tags"><li>React</li><li>Vite</li><li>Express</li><li>nginx</li></ul>
+        <div class="links">
+          <a href="https://agropath.vsau.org" target="_blank" rel="noopener">agropath.vsau.org</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <h3>Sekvoia</h3>
+        <p class="role">Розробник</p>
+        <p class="desc">Оновлення інтернет-магазину спортивних товарів під ключ.</p>
+        <ul class="tags"><li>Next.js</li><li>Tailwind</li><li>Medusa</li><li>TypeScript</li></ul>
+        <div class="links">
+          <a href="https://sekvoia.com.ua" target="_blank" rel="noopener">sekvoia.com.ua</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <h3>Сайт для кіосків у корпусах</h3>
+        <p class="role">Project Manager &amp; back-end</p>
+        <p class="desc">Командна розробка сайту для кіосків у навчальних корпусах: новини, розклад, події та загальна інформація про університет.</p>
+        <ul class="tags"><li>React</li><li>Vite</li><li>Express</li><li>TypeScript</li></ul>
+      </article>
+
+      <article class="card">
+        <h3>Бібліотечна система</h3>
+        <p class="role">Frontend</p>
+        <p class="desc">Новий дизайн і архітектура застарілої системи бібліотеки.</p>
+        <ul class="tags"><li>PHP</li></ul>
+        <div class="links">
+          <a href="https://lib.vsau.org" target="_blank" rel="noopener">lib.vsau.org</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <h3>CI/CD: GitHub → Linux-сервери</h3>
+        <p class="role">DevOps</p>
+        <p class="desc">Налаштування деплою з GitHub на Linux-сервери університету.</p>
+        <ul class="tags"><li>GitHub Actions</li><li>Linux</li></ul>
+      </article>
+
+    </div>
+  </section>
+
+  <section>
+    <h2>Також</h2>
+    <ul class="experience">
+      <li>Допомога з налаштуванням Keycloak (SSO) — <a href="https://auth.vsau.org" target="_blank" rel="noopener">auth.vsau.org</a></li>
+      <li>Оновлення Moodle до новішої версії — <a href="https://moodle.vsau.org" target="_blank" rel="noopener">moodle.vsau.org</a></li>
+    </ul>
+  </section>
+</main>
+</body>
+</html>
