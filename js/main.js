@@ -118,6 +118,19 @@
   }
 
   /* ---------- Сторінка проєкту ---------- */
+  // Скрін у рамці: вікно браузера, телефон або просто картка для фрагмента
+  const shot = (s, p) => {
+    const kind = s.kind || 'desktop';
+    const bar = kind === 'desktop'
+      ? `<div class="shot__bar" aria-hidden="true"><i></i><i></i><i></i>${p.links[0] ? `<span>${esc(p.links[0].label)}</span>` : ''}</div>`
+      : '';
+    return `
+      <figure class="shot shot--${kind}">
+        <div class="shot__frame">${bar}<img src="${esc(s.src)}" alt="${esc(s.caption)}" loading="lazy"></div>
+        <figcaption><strong>${esc(s.caption)}</strong>${s.note ? `<span>${esc(s.note)}</span>` : ''}</figcaption>
+      </figure>`;
+  };
+
   const projectPage = (p) => {
     const next = PROJECTS[(PROJECTS.indexOf(p) + 1) % PROJECTS.length];
     const text = (title, value) => (value ? `<section><h2>${title}</h2><p>${esc(value)}</p></section>` : '');
@@ -144,7 +157,9 @@
       <div class="container project-body">
         ${first || second ? `<div class="project-info">${first ? `<div>${first}</div>` : ''}${second ? `<div>${second}</div>` : ''}</div>` : ''}
         ${p.diagram ? `<section><h2>Як це працює</h2><div class="diagram">${art(p.id)}</div><p>${esc(p.diagram)}</p></section>` : ''}
-        ${p.shots.length ? `<section><h2>Екрани</h2><div class="shots">${p.shots.map((s) => `<figure><img src="${esc(s.src)}" alt="${esc(s.caption)}" loading="lazy"><figcaption>${esc(s.caption)}</figcaption></figure>`).join('')}</div></section>` : ''}
+      </div>
+      ${p.shots.length ? `<section class="gallery"><div class="container"><h2>Екрани</h2><div class="shots">${p.shots.map((s) => shot(s, p)).join('')}</div></div></section>` : ''}
+      <div class="container project-end">
         <a class="next" href="#project-${next.id}"><span>Наступний проєкт</span><strong>${esc(next.name)}</strong></a>
       </div>`;
   };

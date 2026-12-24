@@ -14,7 +14,8 @@
     desc, role, task, done[], result, stack[], links[], shots[]
 
   Порожні поля на сайті просто не показуються.
-  Скрін:  { src: 'img/sekvoia-home.webp', caption: 'Головна' }
+  Скрін:  { src: 'img/sekvoia/home.webp', kind: 'desktop', caption: 'Головна', note: 'Одне речення, що видно на скріні' }
+          kind: 'desktop' (вікно браузера) | 'mobile' (телефон) | 'part' (фрагмент сторінки)
 */
 
 window.CONTACTS = {
@@ -87,7 +88,12 @@ window.PROJECTS = [
     result: 'Платформа працює й відкрита для всіх.',
     stack: ['React', 'Vite', 'Express', 'nginx', 'Docker'],
     links: [{ label: 'agropath.vsau.org', url: 'https://agropath.vsau.org' }],
-    shots: [],
+    shots: [
+      { src: 'img/agropath/home.webp', kind: 'desktop', caption: 'Головна', note: 'Якщо браузер англомовний, сайт сам пропонує перемкнути мову.' },
+      { src: 'img/agropath/mobile.webp', kind: 'mobile', caption: 'На телефоні', note: 'Меню ховається в кнопку, текст лишається великим.' },
+      { src: 'img/agropath/partners.webp', kind: 'part', caption: 'Партнери', note: 'Консорціум Erasmus+: 9 університетів із 5 країн.' },
+      { src: 'img/agropath/test.webp', kind: 'desktop', caption: 'Тест', note: 'Питання з варіантами відповіді прямо на сайті.' },
+    ],
   },
   {
     id: 'infra',
